@@ -47,3 +47,21 @@ else:
     ax.set_ylabel("Number of patients")
     st.pyplot(fig)
 st.dataframe(filtered.head(20))
+st.subheader("Symptoms by group")
+age_filtered = df[(df["Age (yrs)"] >= age_range[0]) & (df["Age (yrs)"] <= age_range[1])]
+
+if age_filtered["PCOS (Y/N)"].nunique() < 2:
+    st.info("Widen the age range to compare both groups.")
+else:
+    symptom_cols = ["Weight gain(Y/N)", "hair growth(Y/N)", "Skin darkening (Y/N)", "Hair loss(Y/N)", "Pimples(Y/N)"]
+    rates = age_filtered.groupby("PCOS (Y/N)")[symptom_cols].mean() * 100
+    rates = rates.rename(index={0: "No PCOS", 1: "PCOS"})
+    rates.columns = [c.replace("(Y/N)", "").strip() for c in rates.columns]
+
+    fig2, ax2 = plt.subplots(figsize=(8, 4))
+    rates.T.plot(kind="bar", ax=ax2, color=["#9aa5b1", "#2a6f97"])
+    ax2.set_ylabel("% of patients")
+    ax2.set_title("Symptoms by group (selected age range)")
+    plt.xticks(rotation=30, ha="right")
+    plt.tight_layout()
+    st.pyplot(fig2)
