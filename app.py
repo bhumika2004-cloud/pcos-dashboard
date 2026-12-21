@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 
 st.title("PCOS Risk Factor Explorer")
 st.write("An interactive look at a public Kaggle dataset of 541 patients.")
@@ -31,4 +32,18 @@ elif group == "PCOS":
 
 st.subheader("Results")
 st.write(f"{len(filtered)} of {len(df)} patients match your filters")
+if len(filtered) == 0:
+    st.warning("No patients match these filters. Try widening them.")
+else:
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Average BMI", f"{filtered['BMI'].mean():.1f}")
+    col2.metric("Average AMH (ng/mL)", f"{filtered['AMH(ng/mL)'].mean():.1f}")
+    col3.metric("Share with PCOS", f"{filtered['PCOS (Y/N)'].mean() * 100:.0f}%")
+
+    fig, ax = plt.subplots()
+    ax.hist(filtered["BMI"], bins=15, color="#2a6f97")
+    ax.set_title("BMI of matching patients")
+    ax.set_xlabel("BMI")
+    ax.set_ylabel("Number of patients")
+    st.pyplot(fig)
 st.dataframe(filtered.head(20))
