@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 st.set_page_config(page_title="PCOS Risk Factor Explorer", page_icon="📊", layout="wide")
 
-GREY, BLUE = "#9aa5b1", "#2a6f97"
+GREY, BLUE = "#B7A3AE", "#C2386F"
 NAMES = {0: "No PCOS", 1: "PCOS"}
 COLORS = {0: GREY, 1: BLUE}
 
@@ -13,10 +13,10 @@ st.markdown(
     """
     <style>
     div[data-testid="stMetric"] {
-        background: rgba(42, 111, 151, 0.08);
+        background: rgba(194, 56, 111, 0.10);
         padding: 14px 16px;
         border-radius: 12px;
-        border-left: 5px solid #2a6f97;
+        border-left: 5px solid #C2386F;
     }
     </style>
     """,
